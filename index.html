@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Smart Timetable</title>
+<style>
+:root{--navy:#14213d;--blue:#2457d6;--sky:#eaf1ff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--white:#fff;--green:#0f9d72;--red:#d9485f;--shadow:0 8px 28px #17255412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Noto Sans Sinhala",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650}.primary{background:var(--blue);color:#fff}.secondary{background:#eef2ff;color:#2447a5}.ghost{background:#f1f5f9;color:#334155}.danger{background:#fff0f1;color:#b4233b}.top{background:linear-gradient(115deg,#14213d,#244fa8);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:22px}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:#cbd5e1;font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top select,.top button{background:#ffffff18;color:#fff;border:1px solid #ffffff35}.top select option{color:#111}.wrap{max-width:1440px;margin:22px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}.layout{display:grid;grid-template-columns:230px 1fr;gap:16px}.side{padding:12px;height:max-content;position:sticky;top:12px}.navbtn{width:100%;text-align:left;background:transparent;color:#475569;padding:12px;margin:2px 0}.navbtn.active{background:var(--sky);color:#204bb7}.navbtn span{display:inline-block;width:25px}.main{min-width:0}.panel{padding:20px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.panel h2{font-size:18px;margin:0}.sub{color:var(--muted);margin:4px 0 0;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:#475569;font-weight:650}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink)}.formrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#475569;font-size:12px;white-space:nowrap}tr:last-child td{border-bottom:0}.tag{display:inline-block;background:#eff6ff;color:#2457d6;border-radius:30px;padding:3px 8px;font-size:11px}.empty{padding:26px;text-align:center;color:var(--muted)}.timetable{min-width:850px}.timetable td{min-width:135px;height:76px}.timetable td:first-child,.timetable th:first-child{min-width:100px;background:#f8fafc;font-weight:700}.slot{width:100%;height:100%;min-height:55px;text-align:left;background:#f1f5ff;border:1px solid #dce6ff;color:#1e3a8a;padding:7px;border-radius:9px;font-size:12px}.slot b{display:block;font-size:12px}.slot small{color:#536a9c}.slot.emptySlot{background:#fafafa;border:1px dashed #d8dee9;color:#94a3b8;text-align:center}.notice{padding:12px 14px;border-radius:10px;background:#eff6ff;color:#1e40af;margin:12px 0}.warn{background:#fff7ed;color:#9a3412}.hidden{display:none!important}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#ecfdf5;color:#047857}.modal{position:fixed;inset:0;background:#0f172a88;display:grid;place-items:center;padding:16px;z-index:10}.dialog{background:#fff;border-radius:16px;padding:20px;width:min(480px,100%);box-shadow:0 20px 60px #0003}.dialog h3{margin:0 0 14px}.dialog .field{margin:10px 0}.footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}.toast{position:fixed;bottom:18px;right:18px;background:#14213d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:20}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.formrow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 10px;margin:12px auto}.top{padding:16px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:14px}.grid2,.grid3,.formrow{grid-template-columns:1fr}.brand h1{font-size:16px}}
+@media print{body{background:#fff}.top,.side,.stats,.no-print,.footer{display:none!important}.wrap{margin:0;padding:0;max-width:none}.layout{display:block}.panel{box-shadow:none;border:0;padding:0}.main section:not(#view-timetable){display:none!important}#view-timetable{display:block!important}.tablewrap{overflow:visible}.timetable{min-width:0}.timetable td{height:65px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">📚</div><div><h1 data-en="School Smart Timetable" data-si="පාසල් ස්මාර්ට් කාලසටහන">School Smart Timetable</h1><p data-en="Plan • Generate • Manage" data-si="සැලසුම් කරන්න • නිර්මාණය කරන්න • කළමනාකරණය කරන්න">Plan • Generate • Manage</p></div></div>
+ <div class="top-actions"><select id="lang" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option></select><button id="backupBtn">⬇ Backup</button><button id="restoreBtn">⬆ Restore</button><input id="restoreFile" type="file" accept=".json" hidden></div>
+</header>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat"><small data-en="Classes" data-si="පන්ති">Classes</small><strong id="statClasses">0</strong></div>
+  <div class="stat"><small data-en="Teachers" data-si="ගුරුවරු">Teachers</small><strong id="statTeachers">0</strong></div>
+  <div class="stat"><small data-en="Subjects" data-si="විෂයයන්">Subjects</small><strong id="statSubjects">0</strong></div>
+  <div class="stat"><small data-en="Scheduled lessons" data-si="සකස් කළ පාඩම්">Scheduled lessons</small><strong id="statLessons">0</strong></div>
+ </div>
+ <div class="layout">
+  <aside class="side panel no-print">
+   <button class="navbtn active" data-view="timetable"><span>▦</span><i data-en="Timetable" data-si="කාලසටහන">Timetable</i></button>
+   <button class="navbtn" data-view="classes"><span>🏫</span><i data-en="Classes" data-si="පන්ති">Classes</i></button>
+   <button class="navbtn" data-view="teachers"><span>👩‍🏫</span><i data-en="Teachers" data-si="ගුරුවරු">Teachers</i></button>
+   <button class="navbtn" data-view="subjects"><span>📘</span><i data-en="Subjects" data-si="විෂයයන්">Subjects</i></button>
+   <button class="navbtn" data-view="periods"><span>⏰</span><i data-en="Periods & days" data-si="කාලච්ඡේද සහ දින">Periods & days</i></button>
+   <button class="navbtn" data-view="assignments"><span>🧩</span><i data-en="Class subjects" data-si="පන්ති විෂය පැවරුම්">Class subjects</i></button>
+  </aside>
+  <main class="main">
+   <section id="view-timetable" class="panel">
+    <div class="panelhead"><div><h2 data-en="Weekly timetable" data-si="සතිපතා කාලසටහන">Weekly timetable</h2><p class="sub" data-en="Generate a draft, then edit any cell manually." data-si="මුලින් කාලසටහනක් සාදා, පසුව අවශ්‍ය කොටස් අතින් සංස්කරණය කරන්න.">Generate a draft, then edit any cell manually.</p></div><div class="actions no-print"><button class="secondary" id="csvBtn">⇩ CSV</button><button class="secondary" id="printBtn">⎙ PDF / Print</button><button class="primary" id="generateBtn">⚡ Generate</button></div></div>
+    <div class="formrow no-print" style="grid-template-columns:1fr 1fr">
+     <div class="field"><label data-en="Select class" data-si="පන්තිය තෝරන්න">Select class</label><select id="classView"></select></div>
+     <div class="field"><label data-en="Week starts" data-si="සතිය ආරම්භ වන දිනය">Week starts</label><select id="weekMode"><option value="mon">Monday</option><option value="sun">Sunday</option></select></div>
+    </div>
+    <div id="genMessage" class="notice hidden"></div>
+    <div id="timetableArea" class="tablewrap" style="margin-top:14px"></div>
+   </section>
+   <section id="view-classes" class="panel hidden">
+    <div class="panelhead"><div><h2 data-en="Class management" data-si="පන්ති කළමනාකරණය">Class management</h2><p class="sub" data-en="Add the grades and class groups in your school." data-si="පාසලේ ශ්‍රේණි සහ පන්ති කාණ්ඩ එකතු කරන්න.">Add the grades and class groups in your school.</p></div></div>
+    <form id="classForm" class="formrow"><div class="field"><label data-en="Class name" data-si="පන්තියේ නම">Class name</label><input id="className" required placeholder="e.g. Grade 6A"></div><button class="primary">＋ Add class</button></form><div id="classesTable" style="margin-top:16px"></div>
+   </section>
+   <section id="view-teachers" class="panel hidden">
+    <div class="panelhead"><div><h2 data-en="Teacher management" data-si="ගුරු කළමනාකරණය">Teacher management</h2><p class="sub" data-en="Teacher availability is checked during generation." data-si="කාලසටහන සෑදීමේදී ගුරුවරුන්ගේ ගැටුම් පරීක්ෂා කරයි.">Teacher availability is checked during generation.</p></div></div>
+    <form id="teacherForm" class="formrow"><div class="field"><label data-en="Teacher name" data-si="ගුරුවරයාගේ නම">Teacher name</label><input id="teacherName" required placeholder="e.g. Ms. Perera"></div><button class="primary">＋ Add teacher</button></form><div id="teachersTable" style="margin-top:16px"></div>
+   </section>
+   <section id="view-subjects" class="panel hidden">
+    <div class="panelhead"><div><h2 data-en="Subject management" data-si="විෂය කළමනාකරණය">Subject management</h2></div></div>
+    <form id="subjectForm" class="formrow"><div class="field"><label data-en="Subject name" data-si="විෂයයේ නම">Subject name</label><input id="subjectName" required placeholder="e.g. Mathematics"></div><button class="primary">＋ Add subject</button></form><div id="subjectsTable" style="margin-top:16px"></div>
+   </section>
+   <section id="view-periods" class="panel hidden">
+    <div class="panelhead"><div><h2 data-en="School days & periods" data-si="පාසල් දින සහ කාලච්ඡේද">School days & periods</h2></div></div>
+    <div class="grid2">
+     <div class="field"><label data-en="School days (comma separated)" data-si="පාසල් දින (කොමාවෙන් වෙන් කරන්න)">School days (comma separated)</label><input id="daysInput" value="Monday,Tuesday,Wednesday,Thursday,Friday"></div>
+     <div class="field"><label data-en="Periods per day" data-si="දිනකට කාලච්ඡේද ගණන">Periods per day</label><input id="periodCount" type="number" min="1" max="12" value="8"></div>
+    </div>
+    <p class="sub" data-en="Set period start and end times. Breaks can be left as free periods." data-si="කාලච්ඡේද ආරම්භක සහ අවසාන වේලාවන් සකසන්න. විවේක කාල හිස්ව තැබිය හැක.">Set period start and end times. Breaks can be left as free periods.</p>
+    <div id="periodsEditor" class="grid3" style="margin-top:14px"></div><button class="primary" id="savePeriods" style="margin-top:14px">Save schedule settings</button>
+   </section>
+   <section id="view-assignments" class="panel hidden">
+    <div class="panelhead"><div><h2 data-en="Class subject allocation" data-si="පන්ති විෂය පැවරුම්">Class subject allocation</h2><p class="sub" data-en="Set the teacher and weekly lesson count for each class subject." data-si="එක් එක් පන්තියේ විෂයට අදාළ ගුරුවරයා සහ සතිපතා පාඩම් ගණන සකසන්න.">Set the teacher and weekly lesson count for each class subject.</p></div><div class="actions"><button type="button" class="secondary" id="allocationExport">⇩ Excel / CSV</button><button type="button" class="secondary" id="allocationImportBtn">⇧ Import CSV</button><input type="file" id="allocationImportFile" accept=".csv,text/csv" hidden></div></div>
+    <form id="assignForm" class="grid3">
+     <div class="field"><label data-en="Class" data-si="පන්තිය">Class</label><select id="assignClass"></select></div>
+     <div class="field"><label data-en="Subject" data-si="විෂයය">Subject</label><select id="assignSubject"></select></div>
+     <div class="field"><label data-en="Teacher" data-si="ගුරුවරයා">Teacher</label><select id="assignTeacher"></select></div>
+     <div class="field"><label data-en="Lessons per week" data-si="සතියකට පාඩම්">Lessons per week</label><input id="assignCount" type="number" min="1" max="40" value="5"></div>
+     <button class="primary" style="align-self:end">＋ Add allocation</button>
+    </form><div id="assignmentsTable" style="margin-top:16px"></div>
+   </section>
+  </main>
+ </div>
+ <div class="footer">School Smart Timetable • Data stays in this browser unless you export a backup.</div>
+</div>
+<div id="editModal" class="modal hidden"><div class="dialog"><h3 data-en="Edit timetable slot" data-si="කාලසටහන් කොටස සංස්කරණය">Edit timetable slot</h3><div class="field"><label data-en="Subject" data-si="විෂයය">Subject</label><select id="editSubject"></select></div><div class="field"><label data-en="Teacher" data-si="ගුරුවරයා">Teacher</label><select id="editTeacher"></select></div><div class="actions" style="justify-content:flex-end;margin-top:16px"><button class="ghost" id="clearSlot">Clear</button><button class="ghost" id="cancelEdit">Cancel</button><button class="primary" id="saveSlot">Save</button></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaultState={classes:[],teachers:[],subjects:[],assignments:[],days:["Monday","Tuesday","Wednesday","Thursday","Friday"],periods:Array.from({length:8},(_,i)=>({start:`${String(7+Math.floor((i*40+30)/60)).padStart(2,"0")}:${String((i*40+30)%60).padStart(2,"0")}`,end:`${String(8+Math.floor((i*40+10)/60)).padStart(2,"0")}:${String((i*40+10)%60).padStart(2,"0")}`})),timetables:{}};
+let state=load(),currentSlot=null,lang="en";
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("schoolSmartTimetable")||"{}")}}catch{return structuredClone(defaultState)}}
+function persist(){localStorage.setItem("schoolSmartTimetable",JSON.stringify(state));renderAll()}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function t(en,si){return lang==="si"?si:en}
+function setLang(v){lang=v;document.documentElement.lang=v==="si"?"si":"en";document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[v]||el.dataset.en);renderAll()}
+$("lang").onchange=e=>setLang(e.target.value);
+function options(sel,arr,placeholder){sel.innerHTML=`<option value="">${placeholder}</option>`+arr.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}
+function table(rows,heads){if(!rows.length)return `<div class="empty">${t("No records yet. Add one above.","තවම දත්ත නැත. ඉහළින් එකතු කරන්න.")}</div>`;return `<div class="tablewrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
+function removeBtn(type,id){return `<button class="danger" onclick="removeItem('${type}','${id}')">${t("Delete","මකන්න")}</button>`}
+function renderAll(){
+ $("statClasses").textContent=state.classes.length;$("statTeachers").textContent=state.teachers.length;$("statSubjects").textContent=state.subjects.length;
+ $("statLessons").textContent=Object.values(state.timetables).reduce((n,days)=>n+Object.values(days).reduce((a,slots)=>a+slots.filter(Boolean).length,0),0);
+ options($("classView"),state.classes,t("Choose a class","පන්තියක් තෝරන්න"));options($("assignClass"),state.classes,t("Choose class","පන්තිය තෝරන්න"));options($("assignSubject"),state.subjects,t("Choose subject","විෂයය තෝරන්න"));options($("assignTeacher"),state.teachers,t("Choose teacher","ගුරුවරයා තෝරන්න"));
+ $("classesTable").innerHTML=table(state.classes.map(x=>`<tr><td>${esc(x.name)}</td><td>${removeBtn("classes",x.id)}</td></tr>`),[t("Class","පන්තිය"),t("Action","ක්‍රියාව")]);
+ $("teachersTable").innerHTML=table(state.teachers.map(x=>`<tr><td>${esc(x.name)}</td><td>${removeBtn("teachers",x.id)}</td></tr>`),[t("Teacher","ගුරුවරයා"),t("Action","ක්‍රියාව")]);
+ $("subjectsTable").innerHTML=table(state.subjects.map(x=>`<tr><td>${esc(x.name)}</td><td>${removeBtn("subjects",x.id)}</td></tr>`),[t("Subject","විෂයය"),t("Action","ක්‍රියාව")]);
+ $("assignmentsTable").innerHTML=table(state.assignments.map(x=>`<tr><td>${nameOf("classes",x.classId)}</td><td>${nameOf("subjects",x.subjectId)}</td><td>${nameOf("teachers",x.teacherId)}</td><td>${x.count}</td><td>${removeBtn("assignments",x.id)}</td></tr>`),[t("Class","පන්තිය"),t("Subject","විෂයය"),t("Teacher","ගුරුවරයා"),t("Lessons/week","පාඩම්/සතිය"),t("Action","ක්‍රියාව")]);
+ renderPeriodEditor();renderTimetable();
+}
+function nameOf(type,id){return state[type].find(x=>x.id===id)?.name||"—"}
+function id(){return Math.random().toString(36).slice(2,10)}
+function add(form,input,type){form.onsubmit=e=>{e.preventDefault();const value=$(input).value.trim();if(!value)return;state[type].push({id:id(),name:value});$(input).value="";persist();toast(t("Added successfully","සාර්ථකව එකතු කළා"))}}
+add($("classForm"),"className","classes");add($("teacherForm"),"teacherName","teachers");add($("subjectForm"),"subjectName","subjects");
+window.removeItem=(type,key)=>{if(!confirm(t("Delete this item? Related allocations may also be removed.","මෙය මකා දමන්නද? අදාළ පැවරුම් ද ඉවත් විය හැක.")))return;state[type]=state[type].filter(x=>x.id!==key);if(type==="classes")state.assignments=state.assignments.filter(x=>x.classId!==key);if(type==="subjects")state.assignments=state.assignments.filter(x=>x.subjectId!==key);if(type==="teachers")state.assignments=state.assignments.filter(x=>x.teacherId!==key);if(type==="assignments")state.assignments=state.assignments.filter(x=>x.id!==key);persist()};
+$("assignForm").onsubmit=e=>{e.preventDefault();let c=$("assignClass").value,s=$("assignSubject").value,te=$("assignTeacher").value,n=+$("assignCount").value;if(!c||!s||!te||n<1)return toast(t("Complete all fields.","සියලු විස්තර පුරවන්න."));let existing=state.assignments.find(a=>a.classId===c&&a.subjectId===s);if(existing){existing.teacherId=te;existing.count=n}else state.assignments.push({id:id(),classId:c,subjectId:s,teacherId:te,count:n});persist();toast(t("Allocation saved.","පැවරුම සුරැකුවා"))};
+function renderPeriodEditor(){ $("daysInput").value=state.days.join(",");$("periodCount").value=state.periods.length;$("periodsEditor").innerHTML=state.periods.map((p,i)=>`<div class="field"><label>${t("Period","කාලච්ඡේදය")} ${i+1}</label><div style="display:flex;gap:6px"><input type="time" data-period="${i}" data-part="start" value="${p.start}"><input type="time" data-period="${i}" data-part="end" value="${p.end}"></div></div>`).join("")}
+$("periodCount").onchange=()=>{let n=Math.max(1,Math.min(12,+$("periodCount").value||1));let old=state.periods;state.periods=Array.from({length:n},(_,i)=>old[i]||{start:"08:00",end:"08:40"});renderPeriodEditor()};
+$("savePeriods").onclick=()=>{let days=$("daysInput").value.split(",").map(x=>x.trim()).filter(Boolean);if(!days.length)return toast(t("Enter at least one day.","අවම වශයෙන් එක් දිනයක් ඇතුළත් කරන්න."));state.days=days;document.querySelectorAll("[data-period]").forEach(el=>state.periods[+el.dataset.period][el.dataset.part]=el.value);persist();toast(t("Settings saved.","සැකසුම් සුරැකුවා"))};
+$("classView").onchange=renderTimetable;
+function renderTimetable(){let c=$("classView").value||state.classes[0]?.id;if(!c){$("timetableArea").innerHTML=`<div class="empty">${t("Add a class to get started.","ආරම්භ කිරීමට පන්තියක් එකතු කරන්න.")}</div>`;return} $("classView").value=c;let slots=state.timetables[c]||{};let html=`<table class="timetable"><thead><tr><th>${t("Period","කාලච්ඡේදය")}</th>${state.days.map(d=>`<th>${esc(d)}</th>`).join("")}</tr></thead><tbody>`;state.periods.forEach((p,i)=>{html+=`<tr><td>${i+1}<br><small>${p.start}–${p.end}</small></td>`;state.days.forEach((d,j)=>{let a=slots[d]?.[i];html+=`<td><button class="slot ${a?"":"emptySlot"}" onclick="editSlot('${c}',${j},${i})">${a?`<b>${esc(nameOf("subjects",a.subjectId))}</b><small>${esc(nameOf("teachers",a.teacherId))}</small>`:`＋ ${t("Add","එකතු")}`}</button></td>`});html+="</tr>"});$("timetableArea").innerHTML=html+"</tbody></table>"}
+window.editSlot=(c,day,period)=>{currentSlot={c,day,period};let a=state.timetables[c]?.[state.days[day]]?.[period];options($("editSubject"),state.subjects,t("Free period","හිස් කාලය"));options($("editTeacher"),state.teachers,t("Choose teacher","ගුරුවරයා තෝරන්න"));$("editSubject").value=a?.subjectId||"";$("editTeacher").value=a?.teacherId||"";$("editModal").classList.remove("hidden")};
+function closeModal(){$("editModal").classList.add("hidden")}$("cancelEdit").onclick=closeModal;
+$("clearSlot").onclick=()=>{if(!currentSlot)return;let {c,day,period}=currentSlot;let d=state.days[day];if(state.timetables[c]?.[d])state.timetables[c][d][period]=null;persist();closeModal()};
+$("saveSlot").onclick=()=>{if(!currentSlot)return;let s=$("editSubject").value,te=$("editTeacher").value;if(s&&!te)return toast(t("Choose a teacher.","ගුරුවරයෙකු තෝරන්න."));let {c,day,period}=currentSlot,d=state.days[day];state.timetables[c]??={};state.timetables[c][d]??=Array(state.periods.length).fill(null);state.timetables[c][d][period]=s?{subjectId:s,teacherId:te}:null;persist();closeModal()};
+$("generateBtn").onclick=generate;
+function generate(){if(!state.classes.length||!state.assignments.length||!state.days.length||!state.periods.length)return toast(t("Add classes, periods and class subject allocations first.","පළමුව පන්ති, කාලච්ඡේද සහ විෂය පැවරුම් එකතු කරන්න."));let teacherBusy=new Set(),generated=0,unplaced=[];state.timetables={};for(let c of state.classes){let grid={};state.days.forEach(d=>grid[d]=Array(state.periods.length).fill(null));let tasks=[];state.assignments.filter(a=>a.classId===c.id).forEach(a=>{for(let k=0;k<a.count;k++)tasks.push({...a,rank:Math.random()})});tasks.sort((a,b)=>b.count-a.count||a.rank-b.rank);for(let task of tasks){let candidates=[];state.days.forEach((d,di)=>state.periods.forEach((p,pi)=>{let key=task.teacherId+"|"+d+"|"+pi;if(!grid[d][pi]&&!teacherBusy.has(key))candidates.push({d,di,pi,key,score:Math.random()})}));candidates.sort((a,b)=>a.score-b.score);if(candidates.length){let q=candidates[0];grid[q.d][q.pi]={subjectId:task.subjectId,teacherId:task.teacherId};teacherBusy.add(q.key);generated++}else unplaced.push(`${c.name}: ${nameOf("subjects",task.subjectId)}`)}state.timetables[c.id]=grid}
+renderAll();let msg=t(`Generated ${generated} lessons. ${unplaced.length} could not be placed. Check teacher availability or reduce weekly lesson counts.`,`පාඩම් ${generated}ක් සකස් කළා. ${unplaced.length}ක් ඇතුළත් කළ නොහැකි වුණා. ගුරු කාලසටහන් හෝ සතිපතා පාඩම් ගණන පරීක්ෂා කරන්න.`);$("genMessage").textContent=msg;$("genMessage").classList.remove("hidden");if(unplaced.length)$("genMessage").classList.add("warn");else $("genMessage").classList.remove("warn");toast(t("Timetable generated.","කාලසටහන සකස් කළා"))}
+$("printBtn").onclick=()=>window.print();
+$("csvBtn").onclick=()=>{let c=$("classView").value||state.classes[0]?.id;if(!c)return toast(t("Choose a class first.","පන්තියක් තෝරන්න."));let rows=[["Day","Period","Start","End","Subject","Teacher"]];state.days.forEach(d=>state.periods.forEach((p,i)=>{let a=state.timetables[c]?.[d]?.[i];rows.push([d,i+1,p.start,p.end,a?nameOf("subjects",a.subjectId):"",a?nameOf("teachers",a.teacherId):""])}));download(rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv",`timetable-${nameOf("classes",c).replace(/\W/g,"_")}.csv`)};
+function download(content,type,name){let blob=new Blob([content],{type});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$("backupBtn").onclick=()=>download(JSON.stringify(state,null,2),"application/json","school-timetable-backup.json");
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.classes)||!Array.isArray(data.teachers)||!Array.isArray(data.subjects))throw Error();state={...defaultState,...data};persist();toast(t("Backup restored.","Backup නැවත ලබාගත්තා"))}catch{toast(t("Invalid backup file.","Backup ගොනුව නිවැරදි නැත."))}e.target.value=""};
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!=="view-"+b.dataset.view))});
+renderAll();
+</script>
+</body></html>
